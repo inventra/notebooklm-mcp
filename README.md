@@ -6,7 +6,7 @@
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 [![MCP](https://img.shields.io/badge/MCP-2025-green.svg)](https://modelcontextprotocol.io/)
-[![npm](https://img.shields.io/npm/v/notebooklm-mcp.svg)](https://www.npmjs.com/package/notebooklm-mcp)
+[![npm](https://img.shields.io/npm/v/notebooklm-mcp-zh.svg)](https://www.npmjs.com/package/notebooklm-mcp-zh)
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-purple.svg)](https://github.com/PleasePrompto/notebooklm-skill)
 [![GitHub](https://img.shields.io/github/stars/PleasePrompto/notebooklm-mcp?style=social)](https://github.com/PleasePrompto/notebooklm-mcp)
 
@@ -63,7 +63,7 @@
 
 ### Claude Code
 ```bash
-claude mcp add notebooklm npx notebooklm-mcp@latest
+claude mcp add notebooklm npx notebooklm-mcp-zh@latest
 ```
 
 ### Cursor
@@ -74,7 +74,7 @@ claude mcp add notebooklm npx notebooklm-mcp@latest
   "mcpServers": {
     "notebooklm": {
       "command": "npx",
-      "args": ["-y", "notebooklm-mcp@latest"]
+      "args": ["-y", "notebooklm-mcp-zh@latest"]
     }
   }
 }
@@ -162,7 +162,7 @@ Claude 會自動詢問後續問題，在編碼前建立完整的理解。
 
 設定方式：
 ```bash
-npx notebooklm-mcp config set profile minimal
+npx notebooklm-mcp-zh config set profile minimal
 ```
 
 ---

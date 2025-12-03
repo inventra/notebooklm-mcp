@@ -1,7 +1,7 @@
 {
-  "name": "notebooklm-mcp",
-  "version": "1.2.0",
-  "description": "MCP server for NotebookLM API with session support and human-like behavior",
+  "name": "notebooklm-mcp-zh",
+  "version": "1.2.1",
+  "description": "MCP server for NotebookLM API with session support and human-like behavior (Traditional Chinese Version)",
   "type": "module",
   "bin": {
     "notebooklm-mcp": "dist/index.js"
@@ -21,15 +21,15 @@
     "ai",
     "claude"
   ],
-  "author": "Gérôme Dexheimer <hello@geromedexheimer.de> (https://github.com/PleasePrompto)",
+  "author": "Inventra (Based on work by Gérôme Dexheimer)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/PleasePrompto/notebooklm-mcp.git"
+    "url": "git+https://github.com/inventra/notebooklm-mcp.git"
   },
-  "homepage": "https://github.com/PleasePrompto/notebooklm-mcp#readme",
+  "homepage": "https://github.com/inventra/notebooklm-mcp#readme",
   "bugs": {
-    "url": "https://github.com/PleasePrompto/notebooklm-mcp/issues"
+    "url": "https://github.com/inventra/notebooklm-mcp/issues"
   },
   "files": [
     "dist",
