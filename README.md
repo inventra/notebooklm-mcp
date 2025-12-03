@@ -2,7 +2,7 @@
 
 # NotebookLM MCP Server
 
-**Let your CLI agents (Claude, Cursor, Codex...) chat directly with NotebookLM for zero-hallucination answers based on your own notebooks**
+**讓您的 CLI 代理 (Claude, Cursor, Codex...) 直接與 NotebookLM 對話，根據您的筆記本獲得零幻覺的答案**
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 [![MCP](https://img.shields.io/badge/MCP-2025-green.svg)](https://modelcontextprotocol.io/)
@@ -10,75 +10,65 @@
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-purple.svg)](https://github.com/PleasePrompto/notebooklm-skill)
 [![GitHub](https://img.shields.io/github/stars/PleasePrompto/notebooklm-mcp?style=social)](https://github.com/PleasePrompto/notebooklm-mcp)
 
-[Installation](#installation) • [Quick Start](#quick-start) • [Why NotebookLM](#why-notebooklm-not-local-rag) • [Examples](#real-world-example) • [Claude Code Skill](https://github.com/PleasePrompto/notebooklm-skill) • [Documentation](./docs/)
+[安裝](#安裝) • [快速開始](#快速開始) • [為什麼選擇-notebooklm](#為什麼選擇-notebooklm-而不是本地-rag) • [範例](#真實案例) • [文件](./docs/)
 
 </div>
 
 ---
 
-## The Problem
-
-When you tell Claude Code or Cursor to "search through my local documentation", here's what happens:
-- **Massive token consumption**: Searching through documentation means reading multiple files repeatedly
-- **Inaccurate retrieval**: Searches for keywords, misses context and connections between docs
-- **Hallucinations**: When it can't find something, it invents plausible-sounding APIs
-- **Expensive & slow**: Each question requires re-reading multiple files
-
-## The Solution
-
-Let your local agents chat directly with [**NotebookLM**](https://notebooklm.google/) — Google's **zero-hallucination knowledge base** powered by Gemini 2.5 that provides intelligent, synthesized answers from your docs.
-
-```
-Your Task → Local Agent asks NotebookLM → Gemini synthesizes answer → Agent writes correct code
-```
-
-**The real advantage**: No more manual copy-paste between NotebookLM and your editor. Your agent asks NotebookLM directly and gets answers straight back in the CLI. It builds deep understanding through automatic follow-ups — Claude asks multiple questions in sequence, each building on the last, getting specific implementation details, edge cases, and best practices. You can save NotebookLM links to your local library with tags and descriptions, and Claude automatically selects the relevant notebook based on your current task.
+> **注意**：本專案 fork 自 [PleasePrompto/notebooklm-mcp.git](https://github.com/PleasePrompto/notebooklm-mcp)，此版本為修改版。
 
 ---
 
-## Why NotebookLM, Not Local RAG?
+## 問題
 
-| Approach | Token Cost | Setup Time | Hallucinations | Answer Quality |
-|----------|------------|------------|----------------|----------------|
-| **Feed docs to Claude** | 🔴 Very high (multiple file reads) | Instant | Yes - fills gaps | Variable retrieval |
-| **Web search** | 🟡 Medium | Instant | High - unreliable sources | Hit or miss |
-| **Local RAG** | 🟡 Medium-High | Hours (embeddings, chunking) | Medium - retrieval gaps | Depends on setup |
-| **NotebookLM MCP** | 🟢 Minimal | 5 minutes | **Zero** - refuses if unknown | Expert synthesis |
+當您告訴 Claude Code 或 Cursor「搜尋我的本地文件」時，會發生以下情況：
+- **大量 Token 消耗**：搜尋文件意味著重複讀取多個檔案
+- **檢索不準確**：關鍵字搜尋會錯過文件之間的上下文和關聯
+- **幻覺**：當它找不到東西時，它會編造聽起來合理的 API
+- **昂貴且緩慢**：每個問題都需要重新讀取多個檔案
 
-### What Makes NotebookLM Superior?
+## 解決方案
 
-1. **Pre-processed by Gemini**: Upload docs once, get instant expert knowledge
-2. **Natural language Q&A**: Not just retrieval — actual understanding and synthesis
-3. **Multi-source correlation**: Connects information across 50+ documents
-4. **Citation-backed**: Every answer includes source references
-5. **No infrastructure**: No vector DBs, embeddings, or chunking strategies needed
+讓您的本地代理直接與 [**NotebookLM**](https://notebooklm.google/) 對話 — Google 的 **零幻覺知識庫**，由 Gemini 2.5 提供支援，可從您的文件中提供智慧、綜合的答案。
+
+```
+您的任務 → 本地代理詢問 NotebookLM → Gemini 綜合答案 → 代理編寫正確的程式碼
+```
+
+**真正的優勢**：不再需要在 NotebookLM 和您的編輯器之間手動複製貼上。您的代理直接詢問 NotebookLM 並在 CLI 中直接獲得答案。它可以通過自動追問建立深刻的理解 — Claude 會按順序詢問多個問題，每個問題都建立在上一個問題的基礎上，獲取具體的實作細節、邊緣情況和最佳實踐。您可以將 NotebookLM 連結儲存到帶有標籤和描述的本地庫中，Claude 會根據您當前的任務自動選擇相關的筆記本。
 
 ---
 
-## Installation
+## 為什麼選擇 NotebookLM 而不是本地 RAG？
+
+| 方法 | Token 成本 | 設定時間 | 幻覺 | 答案品質 |
+|------|------------|----------|------|----------|
+| **將文件餵給 Claude** | 🔴 非常高 (多次讀取檔案) | 即時 | 有 - 會填補空白 | 檢索變數 |
+| **網路搜尋** | 🟡 中等 | 即時 | 高 - 來源不可靠 | 時好時壞 |
+| **本地 RAG** | 🟡 中-高 | 數小時 (嵌入, 切塊) | 中 - 檢索缺漏 | 取決於設定 |
+| **NotebookLM MCP** | 🟢 極低 | 5 分鐘 | **零** - 未知則拒絕 | 專家級綜合 |
+
+### NotebookLM 有何過人之處？
+
+1. **由 Gemini 預處理**：上傳文件一次，即可獲得即時的專家知識
+2. **自然語言問答**：不僅僅是檢索 — 而是真正的理解和綜合
+3. **多來源關聯**：連接 50 多個文件中的資訊
+4. **引用支援**：每個答案都包含來源引用
+5. **無基礎設施**：無需向量資料庫、嵌入或切塊策略
+
+---
+
+## 安裝
 
 ### Claude Code
 ```bash
 claude mcp add notebooklm npx notebooklm-mcp@latest
 ```
 
-### Codex
-```bash
-codex mcp add notebooklm -- npx notebooklm-mcp@latest
-```
+### Cursor
 
-<details>
-<summary>Gemini</summary>
-
-```bash
-gemini mcp add notebooklm npx notebooklm-mcp@latest
-```
-</details>
-
-<details>
-<summary>Cursor</summary>
-
-Add to `~/.cursor/mcp.json`:
+新增至 `~/.cursor/mcp.json`:
 ```json
 {
   "mcpServers": {
@@ -89,326 +79,125 @@ Add to `~/.cursor/mcp.json`:
   }
 }
 ```
-</details>
-
-<details>
-<summary>amp</summary>
-
-```bash
-amp mcp add notebooklm -- npx notebooklm-mcp@latest
-```
-</details>
-
-<details>
-<summary>VS Code</summary>
-
-```bash
-code --add-mcp '{"name":"notebooklm","command":"npx","args":["notebooklm-mcp@latest"]}'
-```
-</details>
-
-<details>
-<summary>Other MCP clients</summary>
-
-**Generic MCP config:**
-```json
-{
-  "mcpServers": {
-    "notebooklm": {
-      "command": "npx",
-      "args": ["notebooklm-mcp@latest"]
-    }
-  }
-}
-```
-</details>
 
 ---
 
-## Alternative: Claude Code Skill
+## 快速開始
 
-**Prefer Claude Code Skills over MCP?** This server is now also available as a native Claude Code Skill with a simpler setup:
+### 1. 安裝 MCP 伺服器 (見上方 [安裝](#安裝))
 
-**[NotebookLM Claude Code Skill](https://github.com/PleasePrompto/notebooklm-skill)** - Clone to `~/.claude/skills` and start using immediately
+### 2. 驗證 (一次性)
 
-**Key differences:**
-- **MCP Server** (this repo): Persistent sessions, works with Claude Code, Codex, Cursor, and other MCP clients
-- **Claude Code Skill**: Simpler setup, Python-based, stateless queries, works only with local Claude Code
-
-Both use the same browser automation technology and provide zero-hallucination answers from your NotebookLM notebooks.
-
----
-
-## Quick Start
-
-### 1. Install the MCP server (see [Installation](#installation) above)
-
-### 2. Authenticate (one-time)
-
-Say in your chat (Claude/Codex):
+在您的聊天 (Claude/Cursor) 中說：
 ```
-"Log me in to NotebookLM"
+"Log me in to NotebookLM" (登入 NotebookLM)
 ```
-*A Chrome window opens → log in with Google*
+*Chrome 視窗將開啟 → 使用 Google 登入*
 
-### 3. Create your knowledge base
-Go to [notebooklm.google.com](https://notebooklm.google.com) → Create notebook → Upload your docs:
-- 📄 PDFs, Google Docs, markdown files
-- 🔗 Websites, GitHub repos
-- 🎥 YouTube videos
-- 📚 Multiple sources per notebook
+### 3. 建立您的知識庫
+前往 [notebooklm.google.com](https://notebooklm.google.com) → 建立筆記本 → 上傳您的文件：
+- 📄 PDF, Google Docs, markdown 檔案
+- 🔗 網站, GitHub 儲存庫
+- 🎥 YouTube 影片
+- 📚 每個筆記本支援多個來源
 
-Share: **⚙️ Share → Anyone with link → Copy**
+分享：**⚙️ Share (分享) → Anyone with link (任何擁有連結的人) → Copy (複製)**
 
-### 4. Let Claude use it
+### 4. 讓 Claude 使用它
 ```
 "I'm building with [library]. Here's my NotebookLM: [link]"
+(我正在使用 [library] 進行開發。這是我的 NotebookLM：[連結])
 ```
 
-**That's it.** Claude now asks NotebookLM whatever it needs, building expertise before writing code.
+**就這樣。** Claude 現在會詢問 NotebookLM 它需要的任何資訊，在編寫程式碼之前建立專業知識。
 
 ---
 
-## Real-World Example
+## 真實案例
 
-### Building an n8n Workflow Without Hallucinations
+### 建立 n8n 工作流程而不產生幻覺
 
-**Challenge**: n8n's API is new — Claude hallucinates node names and functions.
+**挑戰**：n8n 的 API 很新 — Claude 經常對節點名稱和功能產生幻覺。
 
-**Solution**:
-1. Downloaded complete n8n documentation → merged into manageable chunks
-2. Uploaded to NotebookLM
-3. Told Claude: *"Build me a Gmail spam filter workflow. Use this NotebookLM: [link]"*
+**解決方案**：
+1. 下載完整的 n8n 文件 → 合併成易於管理的區塊
+2. 上傳到 NotebookLM
+3. 告訴 Claude：*"幫我建立一個 Gmail 垃圾郵件過濾工作流程。使用這個 NotebookLM：[連結]"*
 
-**Watch the AI-to-AI conversation:**
-
-```
-Claude → "How does Gmail integration work in n8n?"
-NotebookLM → "Use Gmail Trigger with polling, or Gmail node with Get Many..."
-
-Claude → "How to decode base64 email body?"
-NotebookLM → "Body is base64url encoded in payload.parts, use Function node..."
-
-Claude → "How to parse OpenAI response as JSON?"
-NotebookLM → "Set responseFormat to json, use {{ $json.spam }} in IF node..."
-
-Claude → "What about error handling if the API fails?"
-NotebookLM → "Use Error Trigger node with Continue On Fail enabled..."
-
-Claude → ✅ "Here's your complete workflow JSON..."
-```
-
-**Result**: Perfect workflow on first try. No debugging hallucinated APIs.
+**結果**：第一次嘗試就獲得完美的工作流程。無需除錯幻覺產生的 API。
 
 ---
 
-## Core Features
+## 核心功能
 
-### **Zero Hallucinations**
-NotebookLM refuses to answer if information isn't in your docs. No invented APIs.
+### **零幻覺**
+如果資訊不在您的文件中，NotebookLM 會拒絕回答。不會有發明的 API。
 
-### **Autonomous Research**
-Claude asks follow-up questions automatically, building complete understanding before coding.
+### **自主研究**
+Claude 會自動詢問後續問題，在編碼前建立完整的理解。
 
-### **Smart Library Management**
-Save NotebookLM links with tags and descriptions. Claude auto-selects the right notebook for your task.
+### **智慧庫管理**
+使用標籤和描述儲存 NotebookLM 連結。Claude 會為您的任務自動選擇正確的筆記本。
 ```
 "Add [link] to library tagged 'frontend, react, components'"
 ```
 
-### **Deep, Iterative Research**
-- Claude automatically asks follow-up questions to build complete understanding
-- Each answer triggers deeper questions until Claude has all the details
-- Example: For n8n workflow, Claude asked multiple sequential questions about Gmail integration, error handling, and data transformation
+### **跨工具共享**
+設定一次，隨處使用。Claude Code, Codex, Cursor — 均共享同一個庫。
 
-### **Cross-Tool Sharing**
-Set up once, use everywhere. Claude Code, Codex, Cursor — all share the same library.
-
-### **Deep Cleanup Tool**
-Fresh start anytime. Scans entire system for NotebookLM data with categorized preview.
+### **深度清理工具**
+隨時重新開始。掃描整個系統的 NotebookLM 資料並提供分類預覽。
 
 ---
 
-## Tool Profiles
+## 工具設定檔 (Tool Profiles)
 
-Reduce token usage by loading only the tools you need. Each tool consumes context tokens — fewer tools = faster responses and lower costs.
+透過僅載入您需要的工具來減少 Token 使用量。
 
-### Available Profiles
+| 設定檔 | 工具數量 | 用途 |
+|--------|----------|------|
+| **minimal** | 5 | 僅查詢：`ask_question`, `get_health`, `list_notebooks`, `select_notebook`, `get_notebook` |
+| **standard** | 10 | + 庫管理：`setup_auth`, `list_sessions`, `add_notebook`, `update_notebook`, `search_notebooks` |
+| **full** | 16 | 所有工具，包含 `cleanup_data`, `re_auth` 等 |
 
-| Profile | Tools | Use Case |
-|---------|-------|----------|
-| **minimal** | 5 | Query-only: `ask_question`, `get_health`, `list_notebooks`, `select_notebook`, `get_notebook` |
-| **standard** | 10 | + Library management: `setup_auth`, `list_sessions`, `add_notebook`, `update_notebook`, `search_notebooks` |
-| **full** | 16 | All tools including `cleanup_data`, `re_auth`, `remove_notebook`, `reset_session`, `close_session`, `get_library_stats` |
-
-### Configure via CLI
-
+設定方式：
 ```bash
-# Check current settings
-npx notebooklm-mcp config get
-
-# Set a profile
 npx notebooklm-mcp config set profile minimal
-npx notebooklm-mcp config set profile standard
-npx notebooklm-mcp config set profile full
-
-# Disable specific tools (comma-separated)
-npx notebooklm-mcp config set disabled-tools "cleanup_data,re_auth"
-
-# Reset to defaults
-npx notebooklm-mcp config reset
-```
-
-### Configure via Environment Variables
-
-```bash
-# Set profile
-export NOTEBOOKLM_PROFILE=minimal
-
-# Disable specific tools
-export NOTEBOOKLM_DISABLED_TOOLS="cleanup_data,re_auth,remove_notebook"
-```
-
-Settings are saved to `~/.config/notebooklm-mcp/settings.json` and persist across sessions. Environment variables override file settings.
-
----
-
-## Architecture
-
-```mermaid
-graph LR
-    A[Your Task] --> B[Claude/Codex]
-    B --> C[MCP Server]
-    C --> D[Chrome Automation]
-    D --> E[NotebookLM]
-    E --> F[Gemini 2.5]
-    F --> G[Your Docs]
-    G --> F
-    F --> E
-    E --> D
-    D --> C
-    C --> B
-    B --> H[Accurate Code]
 ```
 
 ---
 
-## Common Commands
+## 常見指令
 
-| Intent | Say | Result |
-|--------|-----|--------|
-| Authenticate | *"Open NotebookLM auth setup"* or *"Log me in to NotebookLM"* | Chrome opens for login |
-| Add notebook | *"Add [link] to library"* | Saves notebook with metadata |
-| List notebooks | *"Show our notebooks"* | Lists all saved notebooks |
-| Research first | *"Research this in NotebookLM before coding"* | Multi-question session |
-| Select notebook | *"Use the React notebook"* | Sets active notebook |
-| Update notebook | *"Update notebook tags"* | Modify metadata |
-| Remove notebook | *"Remove [notebook] from library"* | Deletes from library |
-| View browser | *"Show me the browser"* | Watch live NotebookLM chat |
-| Fix auth | *"Repair NotebookLM authentication"* | Clears and re-authenticates |
-| Switch account | *"Re-authenticate with different Google account"* | Changes account |
-| Clean restart | *"Run NotebookLM cleanup"* | Removes all data for fresh start |
-| Keep library | *"Cleanup but keep my library"* | Preserves notebooks |
-| Delete all data | *"Delete all NotebookLM data"* | Complete removal |
+| 意圖 | 指令 (範例) | 結果 |
+|------|-------------|------|
+| 驗證 | "Log me in to NotebookLM" | 開啟 Chrome 登入 |
+| 新增筆記本 | "Add [link] to library" | 儲存筆記本與中繼資料 |
+| 列出筆記本 | "Show our notebooks" | 列出所有儲存的筆記本 |
+| 先行研究 | "Research this in NotebookLM before coding" | 多問題會話 |
+| 選擇筆記本 | "Use the React notebook" | 設定當前活動筆記本 |
 
 ---
 
-## Comparison to Alternatives
+## 免責聲明
 
-### vs. Downloading docs locally
-- **You**: Download docs → Claude: "search through these files"
-- **Problem**: Claude reads thousands of files → massive token usage, often misses connections
-- **NotebookLM**: Pre-indexed by Gemini, semantic understanding across all docs
+此工具自動化與 NotebookLM 的瀏覽器互動。
 
-### vs. Web search
-- **You**: "Research X online"
-- **Problem**: Outdated info, hallucinated examples, unreliable sources
-- **NotebookLM**: Only your trusted docs, always current, with citations
+**關於瀏覽器自動化：**
+雖然我已經加入了擬人化功能（真實的打字速度、自然延遲、滑鼠移動）以使自動化行為更自然，但我不能保證 Google 不會檢測或標記自動化使用。建議使用專用的 Google 帳戶進行自動化，而不是您的主要帳戶。
 
-### vs. Local RAG setup
-- **You**: Set up embeddings, vector DB, chunking strategy, retrieval pipeline
-- **Problem**: Hours of setup, tuning retrieval, still gets "creative" with gaps
-- **NotebookLM**: Upload docs → done. Google handles everything.
+**關於 CLI 工具和 AI 代理：**
+請謹慎使用：
+- 在提交或部署之前務必審查變更
+- 先在安全環境中測試
+- 備份重要工作
 
 ---
 
-## FAQ
+## 貢獻
 
-**Is it really zero hallucinations?**
-Yes. NotebookLM is specifically designed to only answer from uploaded sources. If it doesn't know, it says so.
+發現錯誤？有功能想法？歡迎在 GitHub 上提交 issue 或 PR！
 
-**What about rate limits?**
-Free tier has daily query limits per Google account. Quick account switching supported for continued research.
+## 授權
 
-**How secure is this?**
-Chrome runs locally. Your credentials never leave your machine. Use a dedicated Google account if concerned.
-
-**Can I see what's happening?**
-Yes! Say *"Show me the browser"* to watch the live NotebookLM conversation.
-
-**What makes this better than Claude's built-in knowledge?**
-Your docs are always current. No training cutoff. No hallucinations. Perfect for new libraries, internal APIs, or fast-moving projects.
-
----
-
-## Advanced Usage
-
-- 📖 [**Usage Guide**](./docs/usage-guide.md) — Patterns, workflows, tips
-- 🛠️ [**Tool Reference**](./docs/tools.md) — Complete MCP API
-- 🔧 [**Configuration**](./docs/configuration.md) — Environment variables
-- 🐛 [**Troubleshooting**](./docs/troubleshooting.md) — Common issues
-
----
-
-## The Bottom Line
-
-**Without NotebookLM MCP**: Write code → Find it's wrong → Debug hallucinated APIs → Repeat
-
-**With NotebookLM MCP**: Claude researches first → Writes correct code → Ship faster
-
-Stop debugging hallucinations. Start shipping accurate code.
-
-```bash
-# Get started in 30 seconds
-claude mcp add notebooklm npx notebooklm-mcp@latest
-```
-
----
-
-## Disclaimer
-
-This tool automates browser interactions with NotebookLM to make your workflow more efficient. However, a few friendly reminders:
-
-**About browser automation:**
-While I've built in humanization features (realistic typing speeds, natural delays, mouse movements) to make the automation behave more naturally, I can't guarantee Google won't detect or flag automated usage. I recommend using a dedicated Google account for automation rather than your primary account—think of it like web scraping: probably fine, but better safe than sorry!
-
-**About CLI tools and AI agents:**
-CLI tools like Claude Code, Codex, and similar AI-powered assistants are incredibly powerful, but they can make mistakes. Please use them with care and awareness:
-- Always review changes before committing or deploying
-- Test in safe environments first
-- Keep backups of important work
-- Remember: AI agents are assistants, not infallible oracles
-
-I built this tool for myself because I was tired of the copy-paste dance between NotebookLM and my editor. I'm sharing it in the hope it helps others too, but I can't take responsibility for any issues, data loss, or account problems that might occur. Use at your own discretion and judgment.
-
-That said, if you run into problems or have questions, feel free to open an issue on GitHub. I'm happy to help troubleshoot!
-
----
-
-## Contributing
-
-Found a bug? Have a feature idea? [Open an issue](https://github.com/PleasePrompto/notebooklm-mcp/issues) or submit a PR!
-
-## License
-
-MIT — Use freely in your projects.
-
----
-
-<div align="center">
-
-Built with frustration about hallucinated APIs, powered by Google's NotebookLM
-
-⭐ [Star on GitHub](https://github.com/PleasePrompto/notebooklm-mcp) if this saves you debugging time!
-
-</div>
+MIT — 可在您的專案中自由使用。
